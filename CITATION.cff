@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this project in academic work, please cite it as below."
+title: "SignaTrack AI: Intelligent Traffic Analysis System using YOLOv8, ByteTrack, Random Forest, and LSTM"
+version: "1.0.0"
+date-released: "2026-11-14"
+authors:
+  - family-names: "Abdulmood"
+    given-names: "SignaTrack AI Developer"
+keywords:
+  - computer-vision
+  - traffic-analysis
+  - yolov8
+  - bytetrack
+  - lstm
+  - random-forest
+  - opencv
+  - pytorch
+  - google-colab
+license: MIT
