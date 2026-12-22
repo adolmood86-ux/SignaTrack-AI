@@ -24,13 +24,12 @@ This project is an **academic/research prototype** developed for educational and
 - **Congestion Classification:** Random Forest classifier (`LOW / MEDIUM / HIGH`).
 - **Density Prediction:** PyTorch LSTM forecasting next-frame occupancy from the last 10 frames.
 - **Basic Accident Detection (Optional):** Rule-based sudden-stop detector.
-- **Annotated Output & Dashboard:** OpenCV overlay with counts, occupancy, status, prediction, sparkline, heatmap, and trajectories.
 - **Persistence:** All weights, checkpoints, scalers, and outputs saved on Google Drive for resumability after Colab disconnects.
 
 ---
 
 ## 🧠 Pipeline Architecture
-```text
+```
 Video Input
    │
    ▼
@@ -49,6 +48,12 @@ CV Feature Extraction (Count, BBox Area, Spatial Occupancy)
    ▼
 OpenCV Visualization + Dashboard + Annotated Video Output
 ```
+🎬 Demo Videos
+Video	Description	Link
+Raw Input	الفيديو الخام قبل المعالجة	📥 Watch / Download demo_input.mp4
+Annotated Output	الناتج بعد YOLOv8 + ByteTrack + LSTM	📥 Watch / Download demo_output.mp4
+💡 اضغط على أي فيديو لفتحه أو تحميله مباشرة من الريبو. النسخ الكاملة عالية الدقة والأوزان محفوظة على Google Drive كما هو موضح بالأسفل.
+
 📊 Results Summary (Actual Experimental Outputs)
 Component	Metric / Evidence	Value
 Detection & Tracking Demo	Processing speed (300 frames, GPU)	~34.4 FPS
@@ -96,6 +101,14 @@ Optional: run the Streamlit interface cell for interactive video upload.
 
 (Large weights/videos are excluded via .gitignore and stored on Google Drive during execution.)
 
+📁 Full Artifacts on Google Drive
+Item	Path
+YOLOv8s weights	SignaTrackAI/models/yolov8s.pt
+Random Forest model	SignaTrackAI/models/rf_congestion.pkl
+LSTM checkpoint	SignaTrackAI/models/lstm_model.pth
+LSTM scaler	SignaTrackAI/models/lstm_scaler.pkl
+Full processed outputs	SignaTrackAI/outputs/
+Tracking CSV	SignaTrackAI/outputs/tracking_records_demo.csv
 🧪 Honest Limitations & Audit Findings
 Heuristic congestion labels: RF labels were generated from rolling occupancy thresholds, so RF 100% accuracy shows rule consistency rather than true human-labeled traffic state.
 
@@ -119,3 +132,6 @@ Validate accident detection on real incident datasets (e.g., AI City Challenge /
 Export models to ONNX/TensorRT for faster deployment.
 
 Deploy Streamlit app on Hugging Face Spaces for 24/7 demo access.
+
+📝 ملخص بالعربية
+SignaTrack AI هو نظام متكامل لتحليل حركة المرور من الفيديوهات، يعتمد على YOLOv8s لكشف المركبات، وByteTrack لتتبعها بهويات ثابتة، ثم يستخرج مؤشرات الكثافة المكانية (Spatial Occupancy)، ويستخدم Random Forest لتصنيف حالة الطريق (منخفض/متوسط/مزدحم) وLSTM للتنبؤ بالكثافة في الإطار القادم، مع نظام قواعدي بسيط لرصد التوقف المفاجئ. النظام يُنتج فيديو نهائياً عليه لوحة بيانات لحظية، ويحفظ كل الأوزان والمخرجات على Google Drive لضمان استمرارية العمل على Colab. النتائج الحالية واعدة بحثياً، مع توضيح صريح للقيود (Labels استرشادية، وعدم وجود Ground Truth كامل للتتبع أو الحوادث).
