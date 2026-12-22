@@ -4,7 +4,7 @@ title: "SignaTrack AI: Intelligent Traffic Analysis System using YOLOv8, ByteTra
 version: "1.0.0"
 date-released: "2026-11-14"
 authors:
-  - family-names: "Abdulmood"
+  - family-names: "Mohammad Adel"
     given-names: "SignaTrack AI Developer"
 keywords:
   - computer-vision
