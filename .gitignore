@@ -1,0 +1,25 @@
+# Large model weights & checkpoints
+*.pt
+*.pth
+*.pkl
+*.onnx
+
+# Videos & large outputs
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.png
+!results/*.png
+
+# Datasets & logs
+datasets/
+checkpoints/
+outputs/
+logs/
+
+# Python & Colab caches
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
